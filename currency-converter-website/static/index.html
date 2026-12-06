@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">Currency Converter</span>
+    <div id="userArea"></div>
+  </header>
+
+  <main class="container">
+
+    <!-- Converter -->
+    <section class="card">
+      <label for="amount">Amount</label>
+      <input type="number" id="amount" value="100" min="0" step="any">
+
+      <div class="row">
+        <div class="col">
+          <label for="from">From</label>
+          <select id="from"></select>
+        </div>
+        <button id="swap" type="button" title="Swap currencies">&#8644;</button>
+        <div class="col">
+          <label for="to">To</label>
+          <select id="to"></select>
+        </div>
+      </div>
+
+      <button id="convert" type="button" class="primary">Convert</button>
+      <button id="saveFav" type="button" class="secondary">&#9734; Save this pair</button>
+
+      <div id="result" class="result" hidden>
+        <div id="resultText" class="big"></div>
+        <div id="rateText" class="small"></div>
+      </div>
+      <div id="error" class="error" hidden></div>
+      <p id="source" class="badge"></p>
+    </section>
+
+    <!-- Favourite pairs (only when logged in) -->
+    <section class="card" id="favCard" hidden>
+      <h2>Favourite pairs</h2>
+      <div id="favList" class="chips"></div>
+      <p id="favEmpty" class="muted" hidden>No favourites yet. Choose a pair and press "Save this pair".</p>
+    </section>
+
+    <!-- Rate chart -->
+    <section class="card">
+      <h2>Last 30 days</h2>
+      <p id="chartInfo" class="muted"></p>
+      <canvas id="chart"></canvas>
+    </section>
+
+    <!-- History (only when logged in) -->
+    <section class="card" id="histCard" hidden>
+      <div class="head">
+        <h2>Conversion history</h2>
+        <button id="clearHist" type="button" class="link">Clear</button>
+      </div>
+      <ul id="histList" class="list"></ul>
+      <p id="histEmpty" class="muted" hidden>No conversions yet.</p>
+    </section>
+
+    <p class="footer muted">Rates: open.er-api.com &bull; History: frankfurter.dev</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

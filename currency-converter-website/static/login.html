@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+  <main class="card auth">
+    <h1>Currency Converter</h1>
+    <p class="sub">Login to save history and favourite pairs</p>
+
+    <div class="tabs">
+      <button type="button" id="tabLogin" class="tab active">Login</button>
+      <button type="button" id="tabRegister" class="tab">Register</button>
+    </div>
+
+    <form id="authForm" autocomplete="on">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required>
+
+      <label for="password" class="spaced">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+      <button type="submit" id="submitBtn" class="primary spaced">Login</button>
+    </form>
+
+    <div id="error" class="error" hidden></div>
+    <p class="muted center-text"><a href="index.html">Continue without login</a></p>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
